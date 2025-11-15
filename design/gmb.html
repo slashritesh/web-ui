@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google My Business - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .post-card { padding: var(--space-3); background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); margin-bottom: var(--space-2); }
+    .post-header { display: flex; justify-content: space-between; margin-bottom: var(--space-2); }
+    .post-meta { display: flex; align-items: center; gap: var(--space-2); }
+    .analytics-card { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow-card); }
+    .metric { text-align: center; padding: var(--space-2); }
+    .metric-value { font-size: 32px; font-weight: var(--weight-bold); color: var(--primary-dark); }
+    .metric-label { font-size: var(--text-caption); color: var(--gray-600); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><div class="sidebar-logo"><span style="font-size: 24px;">⚕️</span> DocGrowth</div></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+        <a href="leads.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>Leads</a>
+        <a href="appointments.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Appointments</a>
+        <a href="seo.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>SEO Hub</a>
+        <a href="gmb.html" class="sidebar-nav-item active"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>Google Business</a>
+        <a href="content.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Content Library</a>
+        <a href="settings.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <div>
+          <h1 style="font-size: var(--text-h1); color: var(--primary-dark); margin-bottom: 4px;">Google My Business</h1>
+          <p style="font-size: var(--text-body); color: var(--gray-600);">Automate your Google Business Profile</p>
+        </div>
+        <button class="btn btn-cta">+ Create Post</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+        <div class="analytics-card">
+          <div class="metric">
+            <div class="metric-value">1,248</div>
+            <div class="metric-label">Profile Views</div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="metric">
+            <div class="metric-value">4.8</div>
+            <div class="metric-label">Average Rating</div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="metric">
+            <div class="metric-value">42</div>
+            <div class="metric-label">Total Reviews</div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="metric">
+            <div class="metric-value">324</div>
+            <div class="metric-label">Photo Views</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-3);">
+        <div>
+          <h3 style="font-size: var(--text-h3); color: var(--primary-dark); margin-bottom: var(--space-3);">Scheduled Posts</h3>
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-meta">
+                <span class="badge badge-primary">Scheduled</span>
+                <span style="font-size: var(--text-caption); color: var(--gray-600);">Nov 16, 10:00 AM</span>
+              </div>
+              <button class="btn btn-ghost btn-sm">Edit</button>
+            </div>
+            <p style="margin-bottom: var(--space-2);">🏥 New patient appointments now available! Book your consultation today and take the first step towards better health.</p>
+            <div style="display: flex; gap: var(--space-2);">
+              <button class="btn btn-sm btn-secondary">📅 Reschedule</button>
+              <button class="btn btn-sm btn-ghost">Delete</button>
+            </div>
+          </div>
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-meta">
+                <span class="badge badge-success">Published</span>
+                <span style="font-size: var(--text-caption); color: var(--gray-600);">Nov 14, 9:00 AM</span>
+              </div>
+              <button class="btn btn-ghost btn-sm">View</button>
+            </div>
+            <p style="margin-bottom: var(--space-2);">✨ Thank you to all our patients for your trust and support! We're committed to providing the best care possible.</p>
+            <div style="display: flex; gap: var(--space-3); font-size: var(--text-caption); color: var(--gray-600);">
+              <span>👁️ 234 views</span>
+              <span>👍 18 likes</span>
+            </div>
+          </div>
+
+          <div class="post-card">
+            <div class="post-header">
+              <div class="post-meta">
+                <span class="badge badge-success">Published</span>
+                <span style="font-size: var(--text-caption); color: var(--gray-600);">Nov 12, 2:00 PM</span>
+              </div>
+              <button class="btn btn-ghost btn-sm">View</button>
+            </div>
+            <p style="margin-bottom: var(--space-2);">💙 Heart Health Awareness Week! Schedule your cardiac screening today. Early detection saves lives.</p>
+            <div style="display: flex; gap: var(--space-3); font-size: var(--text-caption); color: var(--gray-600);">
+              <span>👁️ 456 views</span>
+              <span>👍 32 likes</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: var(--text-h3); color: var(--primary-dark); margin-bottom: var(--space-3);">Automation Workflows</h3>
+
+          <div class="card">
+            <div class="card-body">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Auto-Post Updates</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">3x per week</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Review Responses</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">Auto-reply enabled</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Photo Updates</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">Weekly uploads</div>
+                </div>
+                <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Q&A Management</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">AI-powered answers</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="card-header">
+              <h4 class="card-title">Recent Reviews</h4>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--space-2); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-light);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong>Sarah M.</strong>
+                  <span style="color: var(--warning);">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p style="font-size: var(--text-caption); color: var(--gray-600);">Excellent care and professional staff!</p>
+              </div>
+
+              <div style="margin-bottom: var(--space-2); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-light);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong>John D.</strong>
+                  <span style="color: var(--warning);">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p style="font-size: var(--text-caption); color: var(--gray-600);">Best doctor in the area. Highly recommend!</p>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong>Emily R.</strong>
+                  <span style="color: var(--warning);">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p style="font-size: var(--text-caption); color: var(--gray-600);">Very knowledgeable and caring physician.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

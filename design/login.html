@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #071952 0%, #088395 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-3);
+    }
+
+    .login-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1000px;
+      width: 100%;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-left {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right {
+      background: linear-gradient(135deg, rgba(7, 25, 82, 0.95) 0%, rgba(8, 131, 149, 0.95) 100%),
+                  url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: var(--weight-bold);
+      color: var(--primary-dark);
+      margin-bottom: var(--space-1);
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary-mid));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .login-title {
+      font-size: var(--text-h1);
+      font-weight: var(--weight-bold);
+      color: var(--primary-dark);
+      margin-top: var(--space-3);
+      margin-bottom: var(--space-1);
+    }
+
+    .login-subtitle {
+      font-size: var(--text-body);
+      color: var(--gray-600);
+      margin-bottom: var(--space-4);
+    }
+
+    .illustration {
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: var(--space-4);
+    }
+
+    .feature-list {
+      list-style: none;
+      text-align: left;
+      margin-top: var(--space-4);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-body);
+    }
+
+    .feature-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(55, 183, 195, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: var(--space-3) 0;
+      color: var(--gray-500);
+      font-size: var(--text-caption);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-default);
+    }
+
+    .divider::before {
+      margin-right: var(--space-2);
+    }
+
+    .divider::after {
+      margin-left: var(--space-2);
+    }
+
+    .social-login {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border-default);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      font-size: var(--text-body);
+      font-weight: var(--weight-medium);
+    }
+
+    .social-btn:hover {
+      background: var(--gray-50);
+      border-color: var(--primary-bright);
+    }
+
+    .toggle-form {
+      text-align: center;
+      margin-top: var(--space-3);
+      font-size: var(--text-body);
+      color: var(--gray-600);
+    }
+
+    .toggle-link {
+      color: var(--primary-mid);
+      font-weight: var(--weight-semibold);
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      color: var(--primary-bright);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+
+      .login-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Left Side - Form -->
+    <div class="login-left">
+      <div class="logo">
+        <div class="logo-icon">⚕️</div>
+        <span>DocGrowth</span>
+      </div>
+
+      <h1 class="login-title" id="formTitle">Welcome back</h1>
+      <p class="login-subtitle" id="formSubtitle">Sign in to your account to continue</p>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <button class="social-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Google
+        </button>
+        <button class="social-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </button>
+      </div>
+
+      <div class="divider">or continue with email</div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input type="email" id="email" class="form-input" placeholder="doctor@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <div class="flex justify-between items-center mb-3">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" id="remember">
+            <span class="text-sm text-muted">Remember me</span>
+          </label>
+          <a href="#" class="text-sm text-secondary font-medium">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg">Sign in</button>
+      </form>
+
+      <!-- Signup Form (Hidden by default) -->
+      <form id="signupForm" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="signupName">Full name</label>
+          <input type="text" id="signupName" class="form-input" placeholder="Dr. John Smith" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signupEmail">Email address</label>
+          <input type="email" id="signupEmail" class="form-input" placeholder="doctor@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg">Create account</button>
+      </form>
+
+      <div class="toggle-form">
+        <span id="toggleText">Don't have an account?</span>
+        <a class="toggle-link" id="toggleLink">Sign up</a>
+      </div>
+    </div>
+
+    <!-- Right Side - Illustration -->
+    <div class="login-right">
+      <svg class="illustration" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="50" y="50" width="300" height="200" rx="20" fill="rgba(255,255,255,0.1)"/>
+        <circle cx="200" cy="120" r="40" fill="var(--primary-bright)"/>
+        <path d="M200 100 L200 140 M180 120 L220 120" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <rect x="80" y="180" width="240" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+        <rect x="80" y="200" width="180" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
+        <rect x="80" y="220" width="200" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+
+      <h2 style="font-size: var(--text-h2); margin-bottom: var(--space-2);">
+        Grow Your Medical Practice
+      </h2>
+      <p style="font-size: var(--text-body); opacity: 0.9; margin-bottom: var(--space-4);">
+        Automated lead management, SEO optimization, and appointment booking all in one platform.
+      </p>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>AI-powered lead generation</span>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Automated SEO optimization</span>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>Google Business automation</span>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">✓</div>
+          <span>24/7 appointment booking</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const toggleLink = document.getElementById('toggleLink');
+    const toggleText = document.getElementById('toggleText');
+    const formTitle = document.getElementById('formTitle');
+    const formSubtitle = document.getElementById('formSubtitle');
+
+    let isLoginMode = true;
+
+    // Toggle between login and signup
+    toggleLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      isLoginMode = !isLoginMode;
+
+      if (isLoginMode) {
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+        toggleText.textContent = "Don't have an account?";
+        toggleLink.textContent = 'Sign up';
+        formTitle.textContent = 'Welcome back';
+        formSubtitle.textContent = 'Sign in to your account to continue';
+      } else {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+        toggleText.textContent = 'Already have an account?';
+        toggleLink.textContent = 'Sign in';
+        formTitle.textContent = 'Create an account';
+        formSubtitle.textContent = 'Start growing your practice today';
+      }
+    });
+
+    // Handle login
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      console.log('Login:', { email, password });
+
+      // Redirect to dashboard
+      window.location.href = 'dashboard.html';
+    });
+
+    // Handle signup
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      console.log('Signup:', { name, email, password });
+
+      // Redirect to onboarding
+      window.location.href = 'onboarding.html';
+    });
+
+    // Social login handlers
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const provider = e.currentTarget.textContent.trim();
+        console.log('Social login with:', provider);
+      });
+    });
+  </script>
+</body>
+</html>

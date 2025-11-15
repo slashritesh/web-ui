@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body {
+      background: var(--background-light);
+      min-height: 100vh;
+      padding: var(--space-4);
+    }
+
+    .onboarding-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .onboarding-header {
+      text-align: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: var(--weight-bold);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      margin-bottom: var(--space-3);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary-mid));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress Indicator */
+    .progress-container {
+      margin-bottom: var(--space-6);
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      margin-bottom: var(--space-2);
+    }
+
+    .progress-line {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border-light);
+      z-index: 0;
+    }
+
+    .progress-line-active {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      height: 2px;
+      background: var(--primary-bright);
+      z-index: 1;
+      transition: width 0.3s ease;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    .progress-step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--weight-semibold);
+      color: var(--gray-500);
+      margin-bottom: var(--space-1);
+      transition: all 0.3s ease;
+    }
+
+    .progress-step.active .progress-step-circle {
+      background: var(--primary-bright);
+      border-color: var(--primary-bright);
+      color: var(--white);
+    }
+
+    .progress-step.completed .progress-step-circle {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: var(--white);
+    }
+
+    .progress-step-label {
+      font-size: var(--text-caption);
+      color: var(--gray-600);
+      font-weight: var(--weight-medium);
+      text-align: center;
+    }
+
+    .progress-step.active .progress-step-label {
+      color: var(--primary-bright);
+    }
+
+    /* Step Content */
+    .step-content {
+      display: none;
+    }
+
+    .step-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-title {
+      font-size: var(--text-h2);
+      color: var(--primary-dark);
+      margin-bottom: var(--space-1);
+    }
+
+    .step-description {
+      font-size: var(--text-body);
+      color: var(--gray-600);
+      margin-bottom: var(--space-4);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .automation-grid {
+      display: grid;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .automation-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-2);
+      background: var(--background-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-base);
+    }
+
+    .automation-item:hover {
+      border-color: var(--primary-bright);
+    }
+
+    .automation-info {
+      flex: 1;
+    }
+
+    .automation-title {
+      font-size: var(--text-body);
+      font-weight: var(--weight-semibold);
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+
+    .automation-desc {
+      font-size: var(--text-caption);
+      color: var(--gray-600);
+    }
+
+    .integration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .integration-card {
+      padding: var(--space-3);
+      background: var(--background-light);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .integration-card:hover {
+      border-color: var(--primary-bright);
+      background: var(--white);
+    }
+
+    .integration-card.selected {
+      border-color: var(--primary-bright);
+      background: rgba(55, 183, 195, 0.05);
+    }
+
+    .integration-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-2);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .integration-name {
+      font-size: var(--text-body);
+      font-weight: var(--weight-semibold);
+      color: var(--gray-900);
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-5);
+      gap: var(--space-2);
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-3);
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary-mid));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .integration-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-step-label {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="onboarding-container">
+    <!-- Header -->
+    <div class="onboarding-header">
+      <div class="logo">
+        <div class="logo-icon">⚕️</div>
+        <span>DocGrowth</span>
+      </div>
+      <h1 class="text-h1">Let's set up your practice</h1>
+      <p class="text-muted">We'll guide you through the setup process step by step</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+      <div class="progress-steps">
+        <div class="progress-line"></div>
+        <div class="progress-line-active" id="progressLineActive" style="width: 0%"></div>
+
+        <div class="progress-step active" data-step="1">
+          <div class="progress-step-circle">1</div>
+          <div class="progress-step-label">Clinic Details</div>
+        </div>
+
+        <div class="progress-step" data-step="2">
+          <div class="progress-step-circle">2</div>
+          <div class="progress-step-label">Doctor Info</div>
+        </div>
+
+        <div class="progress-step" data-step="3">
+          <div class="progress-step-circle">3</div>
+          <div class="progress-step-label">Integrations</div>
+        </div>
+
+        <div class="progress-step" data-step="4">
+          <div class="progress-step-circle">4</div>
+          <div class="progress-step-label">Automation</div>
+        </div>
+
+        <div class="progress-step" data-step="5">
+          <div class="progress-step-circle">✓</div>
+          <div class="progress-step-label">Complete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Clinic Details -->
+    <div class="step-content active" data-step="1">
+      <div class="step-card">
+        <h2 class="step-title">Clinic Details</h2>
+        <p class="step-description">Tell us about your medical practice</p>
+
+        <form id="step1Form">
+          <div class="form-group">
+            <label class="form-label" for="clinicName">Clinic Name *</label>
+            <input type="text" id="clinicName" class="form-input" placeholder="Smith Medical Center" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="specialty">Specialty *</label>
+              <select id="specialty" class="form-select" required>
+                <option value="">Select specialty</option>
+                <option>General Practice</option>
+                <option>Cardiology</option>
+                <option>Dermatology</option>
+                <option>Orthopedics</option>
+                <option>Pediatrics</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="address">Address *</label>
+            <input type="text" id="address" class="form-input" placeholder="123 Medical Lane, New York, NY 10001" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="website">Website (Optional)</label>
+            <input type="url" id="website" class="form-input" placeholder="https://yourpractice.com">
+          </div>
+
+          <div class="button-group">
+            <div></div>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Step 2: Doctor Details -->
+    <div class="step-content" data-step="2">
+      <div class="step-card">
+        <h2 class="step-title">Doctor Information</h2>
+        <p class="step-description">Share your professional details</p>
+
+        <form id="step2Form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name *</label>
+              <input type="text" id="firstName" class="form-input" placeholder="John" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name *</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Smith" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="licenseNumber">Medical License Number *</label>
+            <input type="text" id="licenseNumber" class="form-input" placeholder="ML-123456" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="yearsExperience">Years of Experience *</label>
+            <input type="number" id="yearsExperience" class="form-input" placeholder="10" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bio">Professional Bio</label>
+            <textarea id="bio" class="form-textarea" placeholder="Tell patients about your expertise and approach..."></textarea>
+          </div>
+
+          <div class="button-group">
+            <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Step 3: Integrations -->
+    <div class="step-content" data-step="3">
+      <div class="step-card">
+        <h2 class="step-title">Connect Your Tools</h2>
+        <p class="step-description">Select the platforms you want to integrate</p>
+
+        <div class="integration-grid">
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">📧</div>
+            <div class="integration-name">Email</div>
+          </div>
+
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">📅</div>
+            <div class="integration-name">Calendar</div>
+          </div>
+
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">🗺️</div>
+            <div class="integration-name">Google Maps</div>
+          </div>
+
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">💬</div>
+            <div class="integration-name">WhatsApp</div>
+          </div>
+
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">📱</div>
+            <div class="integration-name">SMS</div>
+          </div>
+
+          <div class="integration-card" onclick="toggleIntegration(this)">
+            <div class="integration-icon">🔗</div>
+            <div class="integration-name">CRM</div>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Automation Setup -->
+    <div class="step-content" data-step="4">
+      <div class="step-card">
+        <h2 class="step-title">Automation Setup</h2>
+        <p class="step-description">Enable n8n workflows to automate your practice</p>
+
+        <div class="automation-grid">
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">Lead Management</div>
+              <div class="automation-desc">Auto-capture and nurture leads from web forms</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">SEO Automation</div>
+              <div class="automation-desc">Auto-generate SEO-optimized content</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">Google My Business</div>
+              <div class="automation-desc">Auto-post updates and respond to reviews</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">Appointment Reminders</div>
+              <div class="automation-desc">Send automated SMS/Email reminders</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">Review Requests</div>
+              <div class="automation-desc">Auto-request reviews from satisfied patients</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="automation-item">
+            <div class="automation-info">
+              <div class="automation-title">Content Publishing</div>
+              <div class="automation-desc">Schedule and publish content across platforms</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextStep()">Complete Setup →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Complete -->
+    <div class="step-content" data-step="5">
+      <div class="step-card" style="text-align: center;">
+        <div class="success-icon">✓</div>
+        <h2 class="step-title">All Set!</h2>
+        <p class="step-description">Your practice is now ready to grow with automation</p>
+
+        <div style="margin: var(--space-4) 0;">
+          <p style="color: var(--gray-600); margin-bottom: var(--space-3);">
+            We've set up your dashboard with all the tools you need to:
+          </p>
+          <ul style="list-style: none; padding: 0; text-align: left; max-width: 400px; margin: 0 auto;">
+            <li style="padding: var(--space-1) 0; color: var(--gray-700);">✓ Manage and convert leads automatically</li>
+            <li style="padding: var(--space-1) 0; color: var(--gray-700);">✓ Optimize your online presence with SEO</li>
+            <li style="padding: var(--space-1) 0; color: var(--gray-700);">✓ Book and manage appointments effortlessly</li>
+            <li style="padding: var(--space-1) 0; color: var(--gray-700);">✓ Automate your Google Business Profile</li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-lg" onclick="goToDashboard()">
+          Go to Dashboard →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function updateProgress() {
+      // Update progress line
+      const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('progressLineActive').style.width = progressPercent + '%';
+
+      // Update step indicators
+      document.querySelectorAll('.progress-step').forEach((step, index) => {
+        const stepNum = index + 1;
+        step.classList.remove('active', 'completed');
+
+        if (stepNum < currentStep) {
+          step.classList.add('completed');
+        } else if (stepNum === currentStep) {
+          step.classList.add('active');
+        }
+      });
+
+      // Update content visibility
+      document.querySelectorAll('.step-content').forEach((content, index) => {
+        content.classList.remove('active');
+        if (index + 1 === currentStep) {
+          content.classList.add('active');
+        }
+      });
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleIntegration(card) {
+      card.classList.toggle('selected');
+    }
+
+    function goToDashboard() {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Initialize
+    updateProgress();
+  </script>
+</body>
+</html>

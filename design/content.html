@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Library - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .content-card { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); overflow: hidden; transition: all var(--transition-base); }
+    .content-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .content-image { width: 100%; height: 180px; background: linear-gradient(135deg, var(--primary-bright), var(--primary-mid)); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .content-body { padding: var(--space-3); }
+    .content-title { font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--gray-900); margin-bottom: var(--space-1); }
+    .content-meta { display: flex; gap: var(--space-2); font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2); }
+    .content-actions { display: flex; gap: var(--space-1); }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><div class="sidebar-logo"><span style="font-size: 24px;">⚕️</span> DocGrowth</div></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+        <a href="leads.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>Leads</a>
+        <a href="appointments.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Appointments</a>
+        <a href="seo.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>SEO Hub</a>
+        <a href="gmb.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>Google Business</a>
+        <a href="content.html" class="sidebar-nav-item active"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Content Library</a>
+        <a href="settings.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <div>
+          <h1 style="font-size: var(--text-h1); color: var(--primary-dark); margin-bottom: 4px;">Content Library</h1>
+          <p style="font-size: var(--text-body); color: var(--gray-600);">Manage and publish your content</p>
+        </div>
+        <button class="btn btn-cta">+ Create Content</button>
+      </div>
+
+      <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap;">
+        <button class="btn btn-sm btn-primary">All Content</button>
+        <button class="btn btn-sm btn-ghost">Blog Posts</button>
+        <button class="btn btn-sm btn-ghost">Social Media</button>
+        <button class="btn btn-sm btn-ghost">Email Campaigns</button>
+        <button class="btn btn-sm btn-ghost">Drafts</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3);">
+        <div class="content-card">
+          <div class="content-image">📝</div>
+          <div class="content-body">
+            <div class="content-title">Heart Health Tips for Winter</div>
+            <div class="content-meta">
+              <span>📅 Nov 14, 2025</span>
+              <span class="badge badge-success">Published</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Essential tips for maintaining cardiovascular health during cold weather...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-ghost">📊 Stats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-image" style="background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark));">📱</div>
+          <div class="content-body">
+            <div class="content-title">Patient Testimonial - Sarah M.</div>
+            <div class="content-meta">
+              <span>📅 Nov 12, 2025</span>
+              <span class="badge badge-success">Published</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Sharing positive patient experiences to build trust...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-ghost">📊 Stats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-image" style="background: linear-gradient(135deg, var(--success), var(--primary-bright));">💡</div>
+          <div class="content-body">
+            <div class="content-title">10 Signs You Need a Checkup</div>
+            <div class="content-meta">
+              <span>📅 Nov 10, 2025</span>
+              <span class="badge badge-success">Published</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Educational content helping patients recognize when to seek care...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-ghost">📊 Stats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-image" style="background: linear-gradient(135deg, var(--warning), var(--primary-bright));">🎯</div>
+          <div class="content-body">
+            <div class="content-title">New Services Announcement</div>
+            <div class="content-meta">
+              <span>📅 Nov 8, 2025</span>
+              <span class="badge badge-warning">Scheduled</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Announcing our expanded cardiology services and new equipment...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-ghost">📅 Reschedule</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-image" style="background: linear-gradient(135deg, var(--info), var(--primary-mid));">📧</div>
+          <div class="content-body">
+            <div class="content-title">Monthly Newsletter - November</div>
+            <div class="content-meta">
+              <span>📅 Nov 5, 2025</span>
+              <span class="badge badge-success">Published</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Monthly update with health tips, practice news, and upcoming events...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Edit</button>
+              <button class="btn btn-sm btn-ghost">📊 Stats</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-image" style="background: linear-gradient(135deg, var(--gray-400), var(--gray-600));">✏️</div>
+          <div class="content-body">
+            <div class="content-title">Diabetes Awareness Campaign</div>
+            <div class="content-meta">
+              <span>📅 Draft</span>
+              <span class="badge badge-secondary">Draft</span>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">
+              Educational series on diabetes prevention and management...
+            </p>
+            <div class="content-actions">
+              <button class="btn btn-sm btn-primary">Continue Editing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

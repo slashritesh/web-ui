@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .calendar { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow-card); margin-bottom: var(--space-4); }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); cursor: pointer; font-size: var(--text-caption); color: var(--gray-700); transition: all var(--transition-base); }
+    .calendar-day.header { font-weight: var(--weight-semibold); color: var(--gray-600); cursor: default; }
+    .calendar-day:not(.header):hover { background: var(--background-light); }
+    .calendar-day.selected { background: var(--primary-dark); color: var(--white); }
+    .calendar-day.has-appointment { background: var(--primary-mid); color: var(--white); }
+    .appointment-list { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-3); box-shadow: var(--shadow-card); }
+    .appointment-item { display: flex; gap: var(--space-2); padding: var(--space-2); margin-bottom: var(--space-2); background: var(--background-light); border-radius: var(--radius-md); border-left: 4px solid var(--primary-bright); }
+    .appointment-time { font-weight: var(--weight-semibold); color: var(--primary-dark); width: 80px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Reusable Sidebar Component -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">⚕️</div>
+          <span class="sidebar-logo-text">DocGrowth</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation - Dynamically populated -->
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    </aside>
+
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <div>
+          <h1 style="font-size: var(--text-h1); color: var(--primary-dark); margin-bottom: 4px;">Appointments</h1>
+          <p style="font-size: var(--text-body); color: var(--gray-600);">Manage your schedule and bookings</p>
+        </div>
+        <button class="btn btn-cta">+ Book Appointment</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-3);">
+        <div class="calendar">
+          <div class="calendar-header">
+            <button class="btn btn-ghost btn-sm">← Prev</button>
+            <h3 style="font-size: var(--text-h3); color: var(--primary-dark);">November 2025</h3>
+            <button class="btn btn-ghost btn-sm">Next →</button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-day header">Sun</div>
+            <div class="calendar-day header">Mon</div>
+            <div class="calendar-day header">Tue</div>
+            <div class="calendar-day header">Wed</div>
+            <div class="calendar-day header">Thu</div>
+            <div class="calendar-day header">Fri</div>
+            <div class="calendar-day header">Sat</div>
+
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day"></div>
+            <div class="calendar-day">1</div>
+            <div class="calendar-day">2</div>
+            <div class="calendar-day has-appointment">3</div>
+            <div class="calendar-day">4</div>
+            <div class="calendar-day has-appointment">5</div>
+            <div class="calendar-day">6</div>
+            <div class="calendar-day">7</div>
+            <div class="calendar-day">8</div>
+            <div class="calendar-day">9</div>
+            <div class="calendar-day has-appointment">10</div>
+            <div class="calendar-day">11</div>
+            <div class="calendar-day has-appointment">12</div>
+            <div class="calendar-day">13</div>
+            <div class="calendar-day">14</div>
+            <div class="calendar-day selected has-appointment">15</div>
+            <div class="calendar-day">16</div>
+            <div class="calendar-day has-appointment">17</div>
+            <div class="calendar-day">18</div>
+            <div class="calendar-day">19</div>
+            <div class="calendar-day">20</div>
+            <div class="calendar-day">21</div>
+            <div class="calendar-day has-appointment">22</div>
+            <div class="calendar-day">23</div>
+            <div class="calendar-day">24</div>
+            <div class="calendar-day">25</div>
+            <div class="calendar-day">26</div>
+            <div class="calendar-day">27</div>
+            <div class="calendar-day">28</div>
+            <div class="calendar-day has-appointment">29</div>
+            <div class="calendar-day">30</div>
+          </div>
+        </div>
+
+        <div class="appointment-list">
+          <h3 style="font-size: var(--text-h3); color: var(--primary-dark); margin-bottom: var(--space-3);">Today's Schedule</h3>
+
+          <div class="appointment-item">
+            <div class="appointment-time">9:00 AM</div>
+            <div style="flex: 1;">
+              <div style="font-weight: var(--weight-semibold);">John Smith</div>
+              <div style="font-size: var(--text-caption); color: var(--gray-600);">General Checkup</div>
+            </div>
+            <span class="badge badge-success">Confirmed</span>
+          </div>
+
+          <div class="appointment-item">
+            <div class="appointment-time">10:30 AM</div>
+            <div style="flex: 1;">
+              <div style="font-weight: var(--weight-semibold);">Sarah Johnson</div>
+              <div style="font-size: var(--text-caption); color: var(--gray-600);">Follow-up Visit</div>
+            </div>
+            <span class="badge badge-success">Confirmed</span>
+          </div>
+
+          <div class="appointment-item">
+            <div class="appointment-time">2:00 PM</div>
+            <div style="flex: 1;">
+              <div style="font-weight: var(--weight-semibold);">Michael Brown</div>
+              <div style="font-size: var(--text-caption); color: var(--gray-600);">Consultation</div>
+            </div>
+            <span class="badge badge-warning">Pending</span>
+          </div>
+
+          <div class="appointment-item">
+            <div class="appointment-time">3:30 PM</div>
+            <div style="flex: 1;">
+              <div style="font-weight: var(--weight-semibold);">Emily Davis</div>
+              <div style="font-size: var(--text-caption); color: var(--gray-600);">New Patient</div>
+            </div>
+            <span class="badge badge-success">Confirmed</span>
+          </div>
+
+          <div class="appointment-item">
+            <div class="appointment-time">5:00 PM</div>
+            <div style="flex: 1;">
+              <div style="font-weight: var(--weight-semibold);">James Wilson</div>
+              <div style="font-size: var(--text-caption); color: var(--gray-600);">General Checkup</div>
+            </div>
+            <span class="badge badge-success">Confirmed</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sidebar Component Scripts -->
+  <script src="components/nav-items.js"></script>
+  <script src="components/sidebar.js"></script>
+  <script>
+    // Initialize sidebar navigation for appointments page
+    document.addEventListener('DOMContentLoaded', function() {
+      renderSidebarNav('appointments');
+    });
+  </script>
+</body>
+</html>

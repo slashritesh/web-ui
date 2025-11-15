@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocGrowth Platform - Design Pages</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #071952 0%, #088395 100%);
+      min-height: 100vh;
+      padding: var(--space-4);
+    }
+
+    .launcher-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .launcher-header {
+      text-align: center;
+      color: white;
+      margin-bottom: var(--space-6);
+    }
+
+    .launcher-header h1 {
+      font-size: 2.5rem;
+      font-weight: var(--weight-bold);
+      margin-bottom: var(--space-2);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .launcher-header p {
+      font-size: 1.125rem;
+      opacity: 0.9;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .page-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all var(--transition-base);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .page-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    .page-card-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-bright), var(--primary-mid));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: var(--space-3);
+    }
+
+    .page-card-title {
+      font-size: var(--text-h3);
+      font-weight: var(--weight-semibold);
+      color: var(--primary-dark);
+      margin-bottom: var(--space-1);
+    }
+
+    .page-card-description {
+      font-size: var(--text-body);
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .page-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .page-category {
+      font-size: var(--text-caption);
+      color: var(--primary-mid);
+      font-weight: var(--weight-medium);
+    }
+
+    .info-banner {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: var(--space-4);
+    }
+
+    .info-banner h2 {
+      font-size: var(--text-h2);
+      color: var(--primary-dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-list li {
+      padding: var(--space-1) 0;
+      color: var(--gray-700);
+    }
+
+    @media (max-width: 768px) {
+      .pages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="launcher-container">
+    <!-- Header -->
+    <div class="launcher-header">
+      <h1>⚕️ DocGrowth Platform</h1>
+      <p>White-label B2B Doctor Growth Platform Design System</p>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+      <h2>🎨 Design System</h2>
+      <p style="color: var(--gray-600); margin-bottom: var(--space-2);">
+        Modern ShadCN-style UI with inline HTML/CSS/JS. All pages follow the design system specified in the PRD.
+      </p>
+      <ul class="info-list">
+        <li>✅ Primary Colors: Dark (#071952), Mid (#088395), Bright (#37B7C3)</li>
+        <li>✅ Typography: Inter/Poppins with consistent hierarchy</li>
+        <li>✅ Components: Buttons, Cards, Forms, Tables, and more</li>
+        <li>✅ Fully responsive and mobile-friendly</li>
+      </ul>
+    </div>
+
+    <!-- Pages Grid -->
+    <div class="pages-grid">
+      <!-- Login Page -->
+      <a href="login.html" class="page-card">
+        <div class="page-card-icon">🔐</div>
+        <div class="page-card-title">Login / Signup</div>
+        <div class="page-card-description">
+          Clean authentication pages with social login, form validation, and medical illustrations.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Authentication</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Onboarding Page -->
+      <a href="onboarding.html" class="page-card">
+        <div class="page-card-icon">🚀</div>
+        <div class="page-card-title">Onboarding Flow</div>
+        <div class="page-card-description">
+          Multi-step onboarding with progress indicator. Clinic details, doctor info, integrations, and automation setup.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Setup</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Dashboard Page -->
+      <a href="dashboard.html" class="page-card">
+        <div class="page-card-icon">📊</div>
+        <div class="page-card-title">Dashboard</div>
+        <div class="page-card-description">
+          Main dashboard with widgets, stats, growth graph, recent activity, and quick actions.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Core</span>
+          <span class="badge badge-success">Featured</span>
+        </div>
+      </a>
+
+      <!-- Leads Page -->
+      <a href="leads.html" class="page-card">
+        <div class="page-card-icon">👥</div>
+        <div class="page-card-title">Leads Management</div>
+        <div class="page-card-description">
+          Track and convert leads with table view, status badges, filters, and timeline tracking.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Core</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Appointments Page -->
+      <a href="appointments.html" class="page-card">
+        <div class="page-card-icon">📅</div>
+        <div class="page-card-title">Appointment Booking</div>
+        <div class="page-card-description">
+          Calendar interface with availability colors, booking CTA, and today's schedule view.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Core</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- SEO Page -->
+      <a href="seo.html" class="page-card">
+        <div class="page-card-icon">📈</div>
+        <div class="page-card-title">SEO Automation Hub</div>
+        <div class="page-card-description">
+          SEO score tracking, technical issues cards, keyword ranking with bar charts, and content generation.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Automation</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Google My Business Page -->
+      <a href="gmb.html" class="page-card">
+        <div class="page-card-icon">🗺️</div>
+        <div class="page-card-title">Google My Business</div>
+        <div class="page-card-description">
+          Auto-post scheduler, workflow toggles, analytics, review management, and GMB automation.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Automation</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Content Library Page -->
+      <a href="content.html" class="page-card">
+        <div class="page-card-icon">📝</div>
+        <div class="page-card-title">Content Library</div>
+        <div class="page-card-description">
+          Card layout for content previews, social icons, publish buttons, and content management.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Content</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Settings Page -->
+      <a href="settings.html" class="page-card">
+        <div class="page-card-icon">⚙️</div>
+        <div class="page-card-title">Settings</div>
+        <div class="page-card-description">
+          Clean form UI, integrations section, and n8n workflow toggle list with ON/OFF states.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Configuration</span>
+          <span class="badge badge-primary">Ready</span>
+        </div>
+      </a>
+
+      <!-- Theme CSS -->
+      <a href="theme.css" class="page-card" target="_blank">
+        <div class="page-card-icon">🎨</div>
+        <div class="page-card-title">Theme CSS</div>
+        <div class="page-card-description">
+          Complete design system CSS with colors, typography, components, and utilities.
+        </div>
+        <div class="page-card-meta">
+          <span class="page-category">Resource</span>
+          <span class="badge badge-secondary">CSS File</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; color: white; margin-top: var(--space-6); opacity: 0.8;">
+      <p>&copy; 2025 DocGrowth Platform - Modern Medical Practice Growth Solution</p>
+    </div>
+  </div>
+</body>
+</html>

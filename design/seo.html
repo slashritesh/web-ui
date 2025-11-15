@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Automation Hub - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .seo-score-circle { width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(var(--primary-bright) 0% 87%, var(--gray-200) 87% 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-3); }
+    .seo-score-inner { width: 120px; height: 120px; border-radius: 50%; background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .seo-score-value { font-size: 40px; font-weight: var(--weight-bold); color: var(--primary-dark); }
+    .keyword-rank { display: flex; justify-content: space-between; align-items: center; padding: var(--space-2); background: var(--background-light); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
+    .rank-bar { height: 8px; background: var(--gray-200); border-radius: var(--radius-full); overflow: hidden; flex: 1; margin: 0 var(--space-2); }
+    .rank-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary-mid), var(--primary-bright)); border-radius: var(--radius-full); transition: width 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Modern Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">⚕️</div>
+          <span class="sidebar-logo-text">DocGrowth</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="sidebar-nav-text">Dashboard</span>
+          <span class="tooltip">Dashboard</span>
+        </a>
+
+        <a href="leads.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="sidebar-nav-text">Leads</span>
+          <span class="tooltip">Leads</span>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span class="sidebar-nav-text">Appointments</span>
+          <span class="tooltip">Appointments</span>
+        </a>
+
+        <a href="seo.html" class="sidebar-nav-item active">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="sidebar-nav-text">SEO Hub</span>
+          <span class="tooltip">SEO Hub</span>
+        </a>
+
+        <a href="gmb.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          </svg>
+          <span class="sidebar-nav-text">Google Business</span>
+          <span class="tooltip">Google Business</span>
+        </a>
+
+        <a href="content.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+          </svg>
+          <span class="sidebar-nav-text">Content Library</span>
+          <span class="tooltip">Content Library</span>
+        </a>
+
+        <a href="settings.html" class="sidebar-nav-item">
+          <svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          </svg>
+          <span class="sidebar-nav-text">Settings</span>
+          <span class="tooltip">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+        <div>
+          <h1 style="font-size: var(--text-h1); color: var(--primary-dark); margin-bottom: 4px;">SEO Automation Hub</h1>
+          <p style="font-size: var(--text-body); color: var(--gray-600);">Optimize your online presence automatically</p>
+        </div>
+        <button class="btn btn-cta">+ Generate Content</button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-3); margin-bottom: var(--space-4);">
+        <div class="card">
+          <div class="card-body" style="text-align: center;">
+            <h3 style="font-size: var(--text-h3); color: var(--primary-dark); margin-bottom: var(--space-3);">Overall SEO Score</h3>
+            <div class="seo-score-circle">
+              <div class="seo-score-inner">
+                <div class="seo-score-value">87</div>
+                <div style="font-size: var(--text-caption); color: var(--gray-600);">Excellent</div>
+              </div>
+            </div>
+            <p style="font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-2);">↑ 5 points this week</p>
+            <button class="btn btn-secondary btn-sm w-full">View Report</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Technical SEO Issues</h3>
+          </div>
+          <div class="card-body">
+            <div style="display: grid; gap: var(--space-2);">
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2); background: var(--background-light); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Missing Meta Descriptions</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">3 pages need attention</div>
+                </div>
+                <span class="badge badge-warning">Warning</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2); background: var(--background-light); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Slow Page Load Time</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">Homepage - 3.2s</div>
+                </div>
+                <span class="badge badge-warning">Warning</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2); background: var(--background-light); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">Mobile Responsiveness</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">All pages optimized</div>
+                </div>
+                <span class="badge badge-success">Good</span>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; padding: var(--space-2); background: var(--background-light); border-radius: var(--radius-md);">
+                <div>
+                  <div style="font-weight: var(--weight-semibold);">SSL Certificate</div>
+                  <div style="font-size: var(--text-caption); color: var(--gray-600);">Valid and active</div>
+                </div>
+                <span class="badge badge-success">Good</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Keyword Rankings</h3>
+          <p class="card-description">Track your position for target keywords</p>
+        </div>
+        <div class="card-body">
+          <div class="keyword-rank">
+            <div style="width: 200px;"><strong>Best doctor in NYC</strong></div>
+            <div class="rank-bar"><div class="rank-bar-fill" style="width: 85%;"></div></div>
+            <div style="width: 80px; text-align: right;"><span class="badge badge-success">Rank #3</span></div>
+          </div>
+
+          <div class="keyword-rank">
+            <div style="width: 200px;"><strong>Cardiology specialist</strong></div>
+            <div class="rank-bar"><div class="rank-bar-fill" style="width: 60%;"></div></div>
+            <div style="width: 80px; text-align: right;"><span class="badge badge-primary">Rank #7</span></div>
+          </div>
+
+          <div class="keyword-rank">
+            <div style="width: 200px;"><strong>Heart health clinic</strong></div>
+            <div class="rank-bar"><div class="rank-bar-fill" style="width: 90%;"></div></div>
+            <div style="width: 80px; text-align: right;"><span class="badge badge-success">Rank #2</span></div>
+          </div>
+
+          <div class="keyword-rank">
+            <div style="width: 200px;"><strong>Medical checkup NYC</strong></div>
+            <div class="rank-bar"><div class="rank-bar-fill" style="width: 45%;"></div></div>
+            <div style="width: 80px; text-align: right;"><span class="badge badge-warning">Rank #12</span></div>
+          </div>
+
+          <div class="keyword-rank">
+            <div style="width: 200px;"><strong>Emergency care near me</strong></div>
+            <div class="rank-bar"><div class="rank-bar-fill" style="width: 75%;"></div></div>
+            <div style="width: 80px; text-align: right;"><span class="badge badge-success">Rank #5</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sidebar collapse functionality
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+
+      // Save state to localStorage
+      const isCollapsed = sidebar.classList.contains('collapsed');
+      localStorage.setItem('sidebarCollapsed', isCollapsed);
+    }
+
+    // Restore sidebar state from localStorage
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebar = document.getElementById('sidebar');
+      const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+
+      if (isCollapsed) {
+        sidebar.classList.add('collapsed');
+      }
+    });
+  </script>
+</body>
+</html>

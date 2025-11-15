@@ -1,0 +1,103 @@
+<!--
+  Reusable Sidebar Templates
+  Copy and paste these templates into your pages
+  Don't forget to:
+  1. Include sidebar.js script
+  2. Include nav-items.js script
+  3. Set the activePage variable
+-->
+
+<!-- TEMPLATE 1: FULL SIDEBAR (for Dashboard) -->
+<!-- Usage: Copy this entire section for dashboard-style pages -->
+<template id="sidebar-full">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <!-- User Profile Section -->
+      <div class="sidebar-user-profile">
+        <div class="sidebar-user-avatar">⚕️</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Dr. Sarah Chen</div>
+          <div class="sidebar-user-email">doctor@clinic.com</div>
+        </div>
+        <button class="sidebar-user-toggle" onclick="toggleSidebar()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/>
+            <circle cx="12" cy="5" r="1"/>
+            <circle cx="12" cy="19" r="1"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="sidebar-search">
+        <svg class="sidebar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" class="sidebar-search-input" placeholder="Search" />
+        <span class="sidebar-search-shortcut">/</span>
+      </div>
+    </div>
+
+    <!-- Navigation - Will be dynamically populated -->
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+</template>
+
+<!-- TEMPLATE 2: STANDARD SIDEBAR (for most pages) -->
+<!-- Usage: Copy this for appointments, seo, leads, content, gmb pages -->
+<template id="sidebar-standard">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">⚕️</div>
+        <span class="sidebar-logo-text">DocGrowth</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation - Will be dynamically populated -->
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+</template>
+
+<!-- TEMPLATE 3: MINIMAL SIDEBAR (for settings) -->
+<!-- Usage: Copy this for settings or simple pages -->
+<template id="sidebar-minimal">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">⚕️</div>
+        <span class="sidebar-logo-text">DocGrowth</span>
+      </div>
+    </div>
+
+    <!-- Navigation - Will be dynamically populated -->
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </aside>
+</template>
+
+<!--
+  USAGE EXAMPLE:
+
+  1. In your HTML file, add these scripts before </body>:
+     <script src="components/nav-items.js"></script>
+     <script src="components/sidebar.js"></script>
+     <script>
+       // Set the current active page
+       const activePage = 'dashboard'; // Change this for each page
+
+       // Initialize sidebar navigation
+       document.addEventListener('DOMContentLoaded', function() {
+         renderSidebarNav(activePage);
+       });
+     </script>
+
+  2. The sidebar HTML should have id="sidebar-nav" on the <nav> element
+
+  3. The navigation will be automatically populated from nav-items.js
+-->

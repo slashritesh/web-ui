@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Doctor Growth Platform</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .dashboard-layout { display: flex; min-height: 100vh; }
+    .settings-nav { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-2); margin-bottom: var(--space-4); display: flex; gap: var(--space-1); flex-wrap: wrap; }
+    .settings-nav-item { padding: 10px 20px; background: transparent; border: none; border-radius: var(--radius-md); font-size: var(--text-body); font-weight: var(--weight-medium); color: var(--gray-700); cursor: pointer; transition: all var(--transition-base); }
+    .settings-nav-item.active { background: var(--primary-dark); color: var(--white); }
+    .settings-nav-item:hover:not(.active) { background: var(--gray-100); }
+    .settings-section { background: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-card); margin-bottom: var(--space-3); }
+    .settings-section-title { font-size: var(--text-h3); color: var(--primary-dark); margin-bottom: var(--space-1); }
+    .settings-section-desc { font-size: var(--text-caption); color: var(--gray-600); margin-bottom: var(--space-3); }
+    .workflow-item { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--background-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: var(--space-2); }
+    .workflow-info { flex: 1; }
+    .workflow-title { font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--gray-900); }
+    .workflow-desc { font-size: var(--text-caption); color: var(--gray-600); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><div class="sidebar-logo"><span style="font-size: 24px;">⚕️</span> DocGrowth</div></div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+        <a href="leads.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>Leads</a>
+        <a href="appointments.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Appointments</a>
+        <a href="seo.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>SEO Hub</a>
+        <a href="gmb.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>Google Business</a>
+        <a href="content.html" class="sidebar-nav-item"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Content Library</a>
+        <a href="settings.html" class="sidebar-nav-item active"><svg class="sidebar-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div style="margin-bottom: var(--space-4);">
+        <h1 style="font-size: var(--text-h1); color: var(--primary-dark); margin-bottom: 4px;">Settings</h1>
+        <p style="font-size: var(--text-body); color: var(--gray-600);">Manage your account and automation preferences</p>
+      </div>
+
+      <div class="settings-nav">
+        <button class="settings-nav-item active">General</button>
+        <button class="settings-nav-item">Integrations</button>
+        <button class="settings-nav-item">Workflows</button>
+        <button class="settings-nav-item">Notifications</button>
+        <button class="settings-nav-item">Billing</button>
+      </div>
+
+      <!-- General Settings -->
+      <div class="settings-section">
+        <h2 class="settings-section-title">Practice Information</h2>
+        <p class="settings-section-desc">Update your practice details</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+          <div class="form-group">
+            <label class="form-label">Practice Name</label>
+            <input type="text" class="form-input" value="Smith Medical Center">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Specialty</label>
+            <select class="form-select">
+              <option selected>Cardiology</option>
+              <option>General Practice</option>
+              <option>Dermatology</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" value="contact@smithmedical.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" value="+1 (555) 123-4567">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" class="form-input" value="123 Medical Lane, New York, NY 10001">
+        </div>
+
+        <button class="btn btn-primary">Save Changes</button>
+      </div>
+
+      <!-- Integrations -->
+      <div class="settings-section">
+        <h2 class="settings-section-title">Integrations</h2>
+        <p class="settings-section-desc">Connect your favorite tools and services</p>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3);">
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">📧</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">Email</div>
+            <span class="badge badge-success">Connected</span>
+            <button class="btn btn-ghost btn-sm w-full mt-2">Configure</button>
+          </div>
+
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">📅</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">Google Calendar</div>
+            <span class="badge badge-success">Connected</span>
+            <button class="btn btn-ghost btn-sm w-full mt-2">Configure</button>
+          </div>
+
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">🗺️</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">Google Maps</div>
+            <span class="badge badge-success">Connected</span>
+            <button class="btn btn-ghost btn-sm w-full mt-2">Configure</button>
+          </div>
+
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">💬</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">WhatsApp</div>
+            <span class="badge badge-secondary">Not Connected</span>
+            <button class="btn btn-primary btn-sm w-full mt-2">Connect</button>
+          </div>
+
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">📱</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">SMS Gateway</div>
+            <span class="badge badge-secondary">Not Connected</span>
+            <button class="btn btn-primary btn-sm w-full mt-2">Connect</button>
+          </div>
+
+          <div style="padding: var(--space-3); border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center;">
+            <div style="font-size: 40px; margin-bottom: var(--space-2);">🔗</div>
+            <div style="font-weight: var(--weight-semibold); margin-bottom: var(--space-1);">CRM System</div>
+            <span class="badge badge-secondary">Not Connected</span>
+            <button class="btn btn-primary btn-sm w-full mt-2">Connect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workflow Automation -->
+      <div class="settings-section">
+        <h2 class="settings-section-title">n8n Workflow Automation</h2>
+        <p class="settings-section-desc">Configure your automated workflows</p>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">Lead Capture & Nurture</div>
+            <div class="workflow-desc">Automatically capture leads from forms and send welcome emails</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-success">Active</span>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">SEO Content Generation</div>
+            <div class="workflow-desc">Generate and publish SEO-optimized blog posts weekly</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-success">Active</span>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">Google Business Profile Updates</div>
+            <div class="workflow-desc">Auto-post updates and respond to reviews on Google My Business</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-success">Active</span>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">Appointment Reminders</div>
+            <div class="workflow-desc">Send automated SMS and email reminders 24 hours before appointments</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-success">Active</span>
+            <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">Review Request Automation</div>
+            <div class="workflow-desc">Request reviews from satisfied patients after successful appointments</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-secondary">Inactive</span>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <div class="workflow-item">
+          <div class="workflow-info">
+            <div class="workflow-title">Social Media Scheduler</div>
+            <div class="workflow-desc">Schedule and publish content across all social media platforms</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <span class="badge badge-secondary">Inactive</span>
+            <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            <button class="btn btn-ghost btn-sm">Edit</button>
+          </div>
+        </div>
+
+        <button class="btn btn-cta mt-3">+ Create New Workflow</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
